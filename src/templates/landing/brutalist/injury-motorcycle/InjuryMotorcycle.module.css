@@ -1,0 +1,340 @@
+/* Holt & Vance — Motorcycle Accident Claims (campaign mini-lander)
+   Brutalist / bold · message-matched · click-to-call + callback form.
+   Self-contained: copy this file alongside InjuryMotorcycle.tsx. */
+
+.root {
+  --bg: #fbfaf3;
+  --ink: #111;
+  --yellow: #f5ff4d;
+  --muted: #555;
+
+  font-family: "DM Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+.root ::selection {
+  background: #111;
+  color: #f5ff4d;
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  background: #111;
+  color: #fff;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.topbarPhone {
+  color: var(--yellow);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* ---------- header ---------- */
+.header {
+  padding: 18px clamp(20px, 5vw, 56px);
+  border-bottom: 3px solid #111;
+}
+
+.headerInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: "Anton", sans-serif;
+  font-size: 24px;
+  text-transform: uppercase;
+}
+
+.callBtn {
+  background: #111;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 18px;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  padding: clamp(32px, 5vw, 64px) clamp(20px, 5vw, 56px);
+  border-bottom: 3px solid #111;
+}
+
+.heroInner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--yellow);
+  border: 2px solid #111;
+  padding: 6px 14px;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 22px;
+}
+
+.h1 {
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  font-size: clamp(44px, 8vw, 118px);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0 0 22px;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(24px, 5vw, 56px);
+  align-items: end;
+}
+
+.lede {
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.45;
+  max-width: 24em;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ---------- contact card ---------- */
+.contactCard {
+  border: 3px solid #111;
+  background: #fff;
+}
+
+.contactHead {
+  padding: 16px 18px;
+  border-bottom: 3px solid #111;
+}
+
+.contactLabel {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.contactPhone {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(26px, 3.2vw, 36px);
+  color: #111;
+  text-decoration: none;
+  display: block;
+  line-height: 1;
+  margin-top: 6px;
+}
+
+.contactBody {
+  padding: 14px 18px;
+}
+
+.callbackLabel {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.callbackRow {
+  display: flex;
+  gap: 8px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 12px;
+  border: 2px solid #111;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+}
+
+.callMe {
+  background: var(--yellow);
+  border: 2px solid #111;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 0 16px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.success {
+  background: #111;
+  color: var(--yellow);
+  padding: 12px 14px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* ---------- straight answer ---------- */
+.answer {
+  padding: clamp(40px, 5vw, 72px) clamp(20px, 5vw, 56px);
+  border-bottom: 3px solid #111;
+}
+
+.answerInner {
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.answerBadge {
+  display: inline-block;
+  background: #111;
+  color: var(--yellow);
+  padding: 5px 12px;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 18px;
+}
+
+.answerH2 {
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  font-size: clamp(26px, 4vw, 46px);
+  text-transform: uppercase;
+  line-height: 0.95;
+  margin: 0 0 20px;
+}
+
+.answerLead {
+  font-size: 18px;
+  line-height: 1.55;
+  margin: 0 0 16px;
+  font-weight: 500;
+}
+
+.answerP {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---------- FAQ ---------- */
+.faqSection {
+  padding: clamp(40px, 5vw, 72px) clamp(20px, 5vw, 56px);
+  border-bottom: 3px solid #111;
+}
+
+.faqInner {
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+.faqH2 {
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  font-size: clamp(26px, 4vw, 46px);
+  text-transform: uppercase;
+  margin: 0 0 26px;
+}
+
+.faqDetails {
+  border-top: 3px solid #111;
+  padding: 18px 0;
+}
+
+.faqSummary {
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  font-size: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+
+.faqAnswer {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+
+/* ---------- final CTA ---------- */
+.finalCta {
+  padding: clamp(40px, 5vw, 80px) clamp(20px, 5vw, 56px);
+  text-align: center;
+  background: #111;
+  color: #fff;
+}
+
+.ctaTitle {
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  font-size: clamp(32px, 5vw, 72px);
+  text-transform: uppercase;
+  line-height: 0.9;
+  margin: 0 0 22px;
+}
+
+.ctaAccent {
+  color: var(--yellow);
+}
+
+.ctaBtn {
+  display: inline-block;
+  background: var(--yellow);
+  color: #111;
+  text-decoration: none;
+  font-family: "Anton", sans-serif;
+  font-size: 24px;
+  text-transform: uppercase;
+  padding: 18px 40px;
+  border: 3px solid var(--yellow);
+}
+
+/* ---------- footer ---------- */
+.footer {
+  padding: 30px clamp(20px, 5vw, 56px);
+  border-top: 3px solid var(--yellow);
+  background: #111;
+  color: #888;
+}
+
+.footerText {
+  max-width: 1200px;
+  margin: 0 auto;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+}

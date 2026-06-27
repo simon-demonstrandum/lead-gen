@@ -1,0 +1,343 @@
+/* Aldgate Advisory — New R&D Tax Relief Scheme 2026 (campaign lander)
+   Editorial / chartered-adviser · message-matched campaign mini-lander.
+   Self-contained: copy this file alongside RdCredits2026.tsx. */
+
+.root {
+  --bg: #f4f0e6;
+  --panel: #fbf9f3;
+  --ink: #211c16;
+  --navy: #1e3a5f;
+  --blue: #6fa8dc;
+  --muted: #5c5446;
+  --muted2: #9a8e78;
+  --muted3: #a79c84;
+  --border: #e0d8c6;
+  --cardBg: #211c16;
+  --cardBorder: #4a4234;
+  --cardField: #2c261d;
+
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+.root ::selection {
+  background: var(--navy);
+  color: var(--bg);
+}
+
+@keyframes adRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- header ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px clamp(20px, 5vw, 56px);
+  max-width: 1180px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandMark {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Newsreader", serif;
+  font-weight: 700;
+  color: var(--bg);
+  font-size: 17px;
+}
+
+.brandName {
+  font-family: "Newsreader", serif;
+  font-weight: 600;
+  font-size: 20px;
+}
+
+.headerCta {
+  background: var(--navy);
+  color: var(--bg);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 9px 16px;
+  border-radius: 8px;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+  padding: clamp(32px, 5vw, 64px) clamp(20px, 5vw, 56px);
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.heroCopy {
+  animation: adRise 0.6s ease both;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 18px;
+}
+
+.h1 {
+  font-family: "Newsreader", serif;
+  font-weight: 600;
+  font-size: clamp(34px, 4.8vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+}
+
+.h1 em {
+  font-style: italic;
+  color: var(--navy);
+}
+
+.lede {
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 30em;
+  margin: 0 0 22px;
+}
+
+.assurances {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.tick {
+  color: var(--navy);
+}
+
+/* ---------- check card ---------- */
+.card {
+  background: var(--cardBg);
+  color: var(--bg);
+  border-radius: 16px;
+  padding: clamp(22px, 2.4vw, 30px);
+  animation: adRise 0.7s 0.1s ease both;
+}
+
+.cardTitle {
+  font-family: "Newsreader", serif;
+  font-weight: 600;
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+.cardSub {
+  font-size: 13px;
+  color: #b8ae9a;
+  margin: 0 0 18px;
+}
+
+.input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--cardBorder);
+  border-radius: 8px;
+  background: var(--cardField);
+  color: var(--bg);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.input::placeholder {
+  color: #8e8472;
+}
+
+.inputLast {
+  margin-bottom: 16px;
+}
+
+.btnPrimary {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: var(--blue);
+  color: #10243a;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.cardNote {
+  font-size: 11px;
+  color: #8e8472;
+  text-align: center;
+  margin: 11px 0 0;
+}
+
+.done {
+  text-align: center;
+  padding: 8px 0;
+}
+
+.doneTitle {
+  font-family: "Newsreader", serif;
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--blue);
+  margin-bottom: 6px;
+}
+
+.doneText {
+  font-size: 14px;
+  color: #d6cdb9;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ---------- AEO quick answer ---------- */
+.answer {
+  padding: clamp(40px, 5vw, 72px) clamp(20px, 5vw, 56px);
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.answerInner {
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.answerKicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted2);
+  margin: 0 0 12px;
+}
+
+.answerH2 {
+  font-family: "Newsreader", serif;
+  font-weight: 600;
+  font-size: clamp(24px, 3vw, 40px);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin: 0 0 18px;
+}
+
+.answerLead {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0 0 16px;
+}
+
+.answerP {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---------- FAQ ---------- */
+.faqSection {
+  padding: clamp(40px, 5vw, 72px) clamp(20px, 5vw, 56px);
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.faqHeading {
+  font-family: "Newsreader", serif;
+  font-weight: 600;
+  font-size: clamp(24px, 3vw, 38px);
+  letter-spacing: -0.01em;
+  text-align: center;
+  margin: 0 0 30px;
+}
+
+.faqDetails {
+  border-bottom: 1px solid var(--border);
+  padding: 18px 0;
+}
+
+.faqSummary {
+  cursor: pointer;
+  list-style: none;
+  font-family: "Newsreader", serif;
+  font-weight: 600;
+  font-size: 19px;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+
+.faqSummary span {
+  color: var(--navy);
+}
+
+.faqAnswer {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  padding: 32px clamp(20px, 5vw, 56px);
+  border-top: 1px solid var(--border);
+}
+
+.footerText {
+  max-width: 1180px;
+  margin: 0 auto;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted3);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}

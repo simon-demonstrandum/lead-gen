@@ -1,0 +1,409 @@
+/* Ardene — Aluminium Bifold Doors (campaign mini-lander)
+   Premium / heritage · full-bleed hero · message-matched lead capture.
+   Self-contained: copy this file alongside WindowsBifold.tsx. */
+
+.root {
+  --bg: #14110d;
+  --ink: #ece6da;
+  --gold: #c89b4a;
+  --panel: #1c1813;
+  --border: #3a3328;
+  --border2: #2e2820;
+  --line: #4a4234;
+  --muted: #c8c0b2;
+  --muted2: #9a9183;
+  --muted3: #7a7264;
+
+  font-family: "Public Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+.root ::selection {
+  background: var(--gold);
+  color: #14110d;
+}
+
+@keyframes arFade {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- header ---------- */
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px clamp(20px, 5vw, 56px);
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brandName {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: 25px;
+  letter-spacing: 0.04em;
+}
+
+.brandEst {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  border-left: 1px solid var(--line);
+  padding-left: 12px;
+}
+
+.headerPhone {
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--gold);
+  padding: 9px 16px;
+  border-radius: 2px;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(36px, 5vw, 72px) clamp(20px, 5vw, 56px);
+}
+
+.heroTexture {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    #1a150e,
+    #1a150e 22px,
+    #1e1810 22px,
+    #1e1810 44px
+  );
+}
+
+.heroPlaceholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  color: #3a3328;
+}
+
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 17, 13, 0.5),
+    rgba(20, 17, 13, 0.25) 40%,
+    rgba(20, 17, 13, 0.93)
+  );
+}
+
+.heroGrid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: clamp(24px, 5vw, 56px);
+  align-items: end;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.heroCopy {
+  animation: arFade 0.6s ease both;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: clamp(40px, 6vw, 78px);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  margin: 0 0 14px;
+}
+
+.lede {
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 28em;
+  margin: 0;
+}
+
+/* ---------- form card ---------- */
+.card {
+  background: rgba(28, 24, 19, 0.84);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: clamp(22px, 2.4vw, 28px);
+  animation: arFade 0.7s 0.1s ease both;
+}
+
+.cardTitle {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.cardSub {
+  font-size: 13px;
+  color: var(--muted2);
+  margin: 0 0 18px;
+}
+
+.input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.input:focus {
+  border-color: var(--gold);
+}
+
+.inputLast {
+  margin-bottom: 16px;
+}
+
+.submit {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 2px;
+  background: var(--gold);
+  color: var(--bg);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.rating {
+  font-size: 11px;
+  color: var(--muted3);
+  text-align: center;
+  margin: 11px 0 0;
+}
+
+.thanks {
+  text-align: center;
+  padding: 12px 0;
+}
+
+.thanksTitle {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: 26px;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.thanksText {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ---------- trust strip ---------- */
+.trust {
+  border-top: 1px solid var(--border2);
+  border-bottom: 1px solid var(--border2);
+}
+
+.trustInner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.trustItem {
+  padding: 24px clamp(14px, 3vw, 36px);
+  border-right: 1px solid var(--border2);
+  text-align: center;
+}
+
+.trustItem:last-child {
+  border-right: none;
+}
+
+.trustNum {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  color: var(--gold);
+}
+
+.trustLabel {
+  font-size: 12px;
+  color: var(--muted2);
+}
+
+/* ---------- AEO answer block ---------- */
+.answer {
+  background: var(--panel);
+  border-bottom: 1px solid var(--border2);
+  padding: clamp(40px, 5vw, 72px) clamp(20px, 5vw, 56px);
+}
+
+.answerInner {
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.answerKicker {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.answerH2 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: clamp(24px, 3vw, 40px);
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+  margin: 0 0 18px;
+}
+
+.answerLead {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #d6cfc1;
+  margin: 0 0 16px;
+}
+
+.answerLead strong {
+  color: #fff;
+}
+
+.answerP {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #a8a091;
+  margin: 0;
+}
+
+/* ---------- FAQ ---------- */
+.faq {
+  padding: clamp(40px, 5vw, 72px) clamp(20px, 5vw, 56px);
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.faqH2 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: clamp(24px, 3vw, 40px);
+  letter-spacing: -0.01em;
+  text-align: center;
+  margin: 0 0 30px;
+}
+
+.faqDetails {
+  border-bottom: 1px solid var(--border2);
+  padding: 20px 0;
+}
+
+.faqSummary {
+  cursor: pointer;
+  list-style: none;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: 21px;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+
+.faqSummary span {
+  color: var(--gold);
+}
+
+.faqAnswer {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #a8a091;
+  margin: 12px 0 0;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  padding: 32px clamp(20px, 5vw, 56px);
+  border-top: 1px solid var(--border2);
+}
+
+.footerText {
+  max-width: 1180px;
+  margin: 0 auto;
+  font-size: 12px;
+  color: var(--muted3);
+  line-height: 1.7;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+  .trustInner {
+    grid-template-columns: 1fr 1fr;
+  }
+  .trustItem:nth-child(2) {
+    border-right: none;
+  }
+  .trustItem:nth-child(1),
+  .trustItem:nth-child(2) {
+    border-bottom: 1px solid var(--border2);
+  }
+}

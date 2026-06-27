@@ -1,0 +1,954 @@
+/* Sunhaven — Solar (Style 01)
+   Clean / eco · hero-led · multi-step quiz · reassuring.
+   Self-contained: copy this file alongside SolarQuiz.tsx. */
+
+.root {
+  --bg: #f7f6f1;
+  --ink: #15201a;
+  --green: #1c5c3b;
+  --gold: #e8a23d;
+  --muted: #5c6b62;
+  --muted2: #8a968d;
+  --border: #e3e2da;
+  --mint: #eaf1ec;
+
+  font-family: "Hanken Grotesk", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+.root ::selection {
+  background: var(--gold);
+  color: #123f29;
+}
+
+@keyframes shFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes shRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- header ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 14px clamp(20px, 5vw, 64px);
+  background: rgba(247, 246, 241, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.headerInner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandMark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brandMark span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.brandName {
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.navLink {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.navPhone {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 9px 16px;
+  border-radius: 10px;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(40px, 6vw, 84px) clamp(20px, 5vw, 64px) clamp(48px, 6vw, 96px);
+  max-width: 1240px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.heroGlow {
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(232, 162, 61, 0.22),
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 2;
+  animation: shRise 0.6s ease both;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--mint);
+  color: var(--green);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  margin-bottom: 22px;
+}
+
+.eyebrow span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.h1 {
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 800;
+  font-size: clamp(38px, 5.2vw, 64px);
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  margin: 0 0 20px;
+}
+
+.h1 em {
+  font-style: normal;
+  color: var(--green);
+}
+
+.lede {
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 30em;
+  margin: 0 0 28px;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 8px;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.statNum {
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 800;
+  font-size: 26px;
+  color: var(--ink);
+}
+
+.statNumGold {
+  color: var(--gold);
+}
+
+.statLabel {
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--muted);
+}
+
+.statDivider {
+  width: 1px;
+  background: var(--border);
+}
+
+/* ---------- quiz card ---------- */
+.card {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 30px 70px -30px rgba(18, 63, 41, 0.28);
+  padding: clamp(22px, 2.4vw, 32px);
+  animation: shRise 0.7s 0.1s ease both;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.cardHeadLabel {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.cardHeadCounter {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--mint);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.progressBar {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--green);
+  transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stepTitle {
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+}
+
+.stepSub {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+
+.input {
+  width: 100%;
+  padding: 15px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  margin-bottom: 14px;
+}
+
+.inputStack {
+  display: grid;
+  gap: 12px;
+}
+
+.inputStack .input {
+  margin-bottom: 0;
+  padding: 14px 16px;
+}
+
+.btnPrimary {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: var(--green);
+  color: #fff;
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.secure {
+  font-size: 12px;
+  color: var(--muted2);
+  text-align: center;
+  margin: 14px 0 0;
+}
+
+.optionGrid {
+  display: grid;
+  gap: 12px;
+}
+
+.optionGrid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.option {
+  text-align: left;
+  padding: 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.option:hover {
+  border-color: var(--green);
+  background: var(--mint);
+}
+
+.optionCenter {
+  text-align: center;
+}
+
+.back {
+  margin-top: 16px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.done {
+  text-align: center;
+  padding: 8px 0;
+}
+
+.doneIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--mint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 28px;
+}
+
+.doneTitle {
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+}
+
+.doneEstimate {
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 800;
+  font-size: 48px;
+  color: var(--green);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.restart {
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ---------- accreditations ---------- */
+.accred {
+  padding: 8px clamp(20px, 5vw, 64px) 40px;
+}
+
+.kicker {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted2);
+  margin: 0 0 20px;
+}
+
+.logoRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.logo {
+  flex: 1;
+  min-width: 120px;
+  max-width: 170px;
+  height: 54px;
+  border-radius: 10px;
+  background: repeating-linear-gradient(
+    45deg,
+    #efeee7,
+    #efeee7 8px,
+    #f5f4ef 8px,
+    #f5f4ef 16px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  color: #a7a99e;
+}
+
+.logoSm {
+  min-width: 110px;
+  max-width: 150px;
+  height: 40px;
+  font-size: 10px;
+}
+
+/* ---------- how it works ---------- */
+.band {
+  padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 64px);
+  background: #fff;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.inner {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.h2 {
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 800;
+  font-size: clamp(28px, 3.4vw, 42px);
+  letter-spacing: -0.02em;
+  text-align: center;
+  margin: 0 0 12px;
+}
+
+.sectionSub {
+  text-align: center;
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 34em;
+  margin: 0 auto 48px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.stepCard {
+  padding: 28px;
+  border-radius: 18px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.stepNum {
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.stepCardTitle {
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+
+.stepCardText {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---------- split / why solar ---------- */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+  padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 64px);
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.photo {
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  background: repeating-linear-gradient(
+    45deg,
+    #eaf1ec,
+    #eaf1ec 14px,
+    #f2f6f3 14px,
+    #f2f6f3 28px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  color: #9cb0a2;
+}
+
+.h2Left {
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 800;
+  font-size: clamp(26px, 3vw, 38px);
+  letter-spacing: -0.02em;
+  margin: 0 0 20px;
+}
+
+.benefits {
+  display: grid;
+  gap: 18px;
+}
+
+.benefit {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.benefitTick {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--mint);
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.benefit strong {
+  font-size: 16px;
+}
+
+.benefit p {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 4px 0 0;
+  line-height: 1.5;
+}
+
+/* ---------- AEO answer block (dark) ---------- */
+.answer {
+  padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 64px);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.answerInner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.answerKicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 16px;
+}
+
+.answerH2 {
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 800;
+  font-size: clamp(26px, 3.2vw, 40px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0 0 24px;
+}
+
+.answerLead {
+  font-size: 18px;
+  line-height: 1.65;
+  color: #d4dad3;
+  margin: 0 0 20px;
+}
+
+.answerLead strong {
+  color: #fff;
+}
+
+.answerP {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #aeb7ac;
+  margin: 0 0 20px;
+}
+
+.answerPLast {
+  margin-bottom: 28px;
+}
+
+.answerStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: #2a352e;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.answerStat {
+  background: #1c2620;
+  padding: 22px;
+}
+
+.answerStatNum {
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 800;
+  font-size: 30px;
+  color: var(--gold);
+}
+
+.answerStatLabel {
+  font-size: 13px;
+  color: #aeb7ac;
+  margin-top: 4px;
+}
+
+/* ---------- testimonials ---------- */
+.section {
+  padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 64px);
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.cards3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.quote {
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 26px;
+}
+
+.quoteStars {
+  color: var(--gold);
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.quoteText {
+  margin: 0 0 18px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.quoteFoot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+.quoteName {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.quotePlace {
+  font-size: 13px;
+  color: var(--muted2);
+}
+
+.pressRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  opacity: 0.8;
+}
+
+/* ---------- FAQ ---------- */
+.faqDetails {
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0;
+}
+
+.faqSummary {
+  cursor: pointer;
+  list-style: none;
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--ink);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+
+.faqSummary span {
+  color: var(--green);
+}
+
+.faqAnswer {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 14px 0 0;
+}
+
+/* ---------- final CTA ---------- */
+.finalCta {
+  padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 64px);
+  text-align: center;
+}
+
+.ctaBox {
+  max-width: 680px;
+  margin: 0 auto;
+  background: var(--green);
+  border-radius: 24px;
+  padding: clamp(36px, 5vw, 56px);
+  position: relative;
+  overflow: hidden;
+}
+
+.ctaGlow {
+  position: absolute;
+  top: -60px;
+  right: -40px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(232, 162, 61, 0.35),
+    transparent 65%
+  );
+}
+
+.ctaTitle {
+  position: relative;
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 800;
+  font-size: clamp(26px, 3.4vw, 40px);
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0 0 14px;
+}
+
+.ctaText {
+  position: relative;
+  font-size: 17px;
+  color: #cde0d4;
+  margin: 0 0 28px;
+}
+
+.ctaBtn {
+  position: relative;
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  border-radius: 12px;
+  padding: 16px 32px;
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  padding: 48px clamp(20px, 5vw, 64px);
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.footerInner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.footerAbout {
+  max-width: 30em;
+}
+
+.footerBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.footerBrandMark {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footerBrandMark span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.footerBrandName {
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.footerText {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted2);
+  margin: 0;
+}
+
+.footerCols {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.footerCol {
+  display: grid;
+  gap: 8px;
+}
+
+.footerColHead {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.footerLink {
+  font-size: 13px;
+  color: var(--muted2);
+  text-decoration: none;
+}
+
+.copyright {
+  max-width: 1240px;
+  margin: 32px auto 0;
+  font-size: 12px;
+  color: #a7a99e;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .hero,
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .nav {
+    gap: 14px;
+  }
+  .navLink {
+    display: none;
+  }
+  .steps,
+  .cards3,
+  .answerStats {
+    grid-template-columns: 1fr;
+  }
+}

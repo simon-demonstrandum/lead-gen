@@ -1,0 +1,689 @@
+/* Voltline — Business Energy
+   Bold industrial charcoal + electric orange · hero-led · spend slider · ranked supplier reveal.
+   Self-contained: copy this file alongside BusinessEnergy.tsx. */
+
+.root {
+  --bg: #16161a;
+  --ink: #16161a;
+  --paper: #ededf0;
+  --orange: #ff5c1a;
+  --orange2: #ff8a3d;
+  --orange-soft: #ff8a5c;
+  --muted: #a6a6b2;
+  --muted2: #9a9aa6;
+  --muted3: #82828e;
+  --muted4: #6b6b76;
+  --line: #2c2c34;
+  --line2: #26262c;
+  --card: #1e1e24;
+
+  font-family: "Inter Tight", system-ui, sans-serif;
+  color: var(--paper);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+.root ::selection {
+  background: var(--orange);
+  color: #fff;
+}
+
+@keyframes vlRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- header ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px clamp(20px, 5vw, 56px);
+  max-width: 1280px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--line2);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandMark {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.brandName {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.headerRating {
+  font-size: 13.5px;
+  color: var(--muted2);
+}
+
+.headerPhone {
+  color: var(--paper);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  font-family: "Sora", sans-serif;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(36px, 5vw, 72px) clamp(20px, 5vw, 56px) clamp(40px, 5vw, 72px);
+  position: relative;
+}
+
+.heroGlow {
+  position: absolute;
+  top: -100px;
+  left: -100px;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 92, 26, 0.16),
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 2;
+  animation: vlRise 0.6s ease both;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #26181255;
+  border: 1px solid #4a2a1a;
+  color: var(--orange-soft);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 7px 13px;
+  border-radius: 7px;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.h1 {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: clamp(38px, 5.4vw, 68px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  margin: 0 0 20px;
+}
+
+.lede {
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 30em;
+  margin: 0 0 28px;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+}
+
+.statNum {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+}
+
+.statNumOrange {
+  color: var(--orange);
+}
+
+.statLabel {
+  font-size: 13px;
+  color: var(--muted3);
+}
+
+.statDivider {
+  width: 1px;
+  background: var(--line);
+}
+
+/* ---------- compare panel ---------- */
+.panel {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 18px;
+  box-shadow: 0 36px 80px -34px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  animation: vlRise 0.7s 0.1s ease both;
+}
+
+.panelHead {
+  background: var(--ink);
+  color: #fff;
+  padding: 18px 24px;
+}
+
+.panelTitle {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 19px;
+}
+
+.panelSub {
+  font-size: 13px;
+  color: var(--muted2);
+  margin-top: 2px;
+}
+
+.panelBody {
+  padding: 24px;
+}
+
+.fieldLabel {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #52525c;
+  margin-bottom: 8px;
+}
+
+.fuelGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.fuelBtn {
+  padding: 11px 4px;
+  border: 1.5px solid #e2e2e8;
+  border-radius: 9px;
+  background: #fff;
+  color: #52525c;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.fuelBtnActive {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: #fff;
+}
+
+.sliderLabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  font-weight: 700;
+  color: #52525c;
+  margin-bottom: 10px;
+}
+
+.sliderValue {
+  font-family: "Sora", sans-serif;
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.slider {
+  width: 100%;
+  accent-color: var(--orange);
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.savingBox {
+  background: #fff3ee;
+  border: 1px solid #ffd9c9;
+  border-radius: 14px;
+  padding: 18px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.savingLabel {
+  font-size: 12.5px;
+  color: #c2491f;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.savingNum {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 38px;
+  color: var(--orange);
+  line-height: 1.1;
+}
+
+.input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1.5px solid #e2e2e8;
+  border-radius: 11px;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.inputLast {
+  margin-bottom: 16px;
+}
+
+.submit {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: var(--orange);
+  color: #fff;
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.disclaimer {
+  font-size: 11.5px;
+  color: var(--muted2);
+  text-align: center;
+  margin: 12px 0 0;
+}
+
+/* ---------- result / quotes reveal ---------- */
+.result {
+  padding: 6px 0;
+}
+
+.resultHead {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.resultIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fff3ee;
+  color: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  font-size: 26px;
+}
+
+.resultTitle {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 21px;
+}
+
+.resultSub {
+  font-size: 14px;
+  color: #6b6b76;
+  margin-top: 2px;
+}
+
+.quoteList {
+  border: 1px solid #ececf0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.quoteRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  border-bottom: 1px solid #f2f2f5;
+}
+
+.quoteRow:last-child {
+  border-bottom: none;
+}
+
+.quoteLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quoteSwatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.quoteName {
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+.quoteRight {
+  text-align: right;
+}
+
+.quotePrice {
+  font-weight: 800;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.quoteSave {
+  font-size: 11.5px;
+  color: var(--orange);
+  font-weight: 700;
+}
+
+/* ---------- logos ---------- */
+.logos {
+  padding: 0 clamp(20px, 5vw, 56px) clamp(40px, 5vw, 60px);
+}
+
+.logosKicker {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted4);
+  margin: 0 0 18px;
+}
+
+.logoRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.logo {
+  flex: 1;
+  min-width: 110px;
+  max-width: 160px;
+  height: 46px;
+  border-radius: 9px;
+  background: repeating-linear-gradient(
+    45deg,
+    #202028,
+    #202028 8px,
+    #26262e 8px,
+    #26262e 16px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  color: var(--muted4);
+}
+
+/* ---------- how it works ---------- */
+.how {
+  padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 56px);
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.h2 {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: clamp(28px, 3.4vw, 44px);
+  letter-spacing: -0.03em;
+  text-align: center;
+  margin: 0 0 12px;
+}
+
+.sectionSub {
+  text-align: center;
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 32em;
+  margin: 0 auto 48px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.stepCard {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px;
+}
+
+.stepNum {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--orange);
+  margin-bottom: 14px;
+}
+
+.stepCardTitle {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+
+.stepCardText {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ---------- AEO answer (light) ---------- */
+.answer {
+  padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 56px);
+  background: #fff;
+  color: var(--ink);
+}
+
+.answerInner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.answerKicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin: 0 0 14px;
+}
+
+.answerH2 {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: clamp(26px, 3.2vw, 40px);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin: 0 0 22px;
+}
+
+.answerLead {
+  font-size: 18px;
+  line-height: 1.65;
+  color: #2a2a32;
+  margin: 0 0 18px;
+}
+
+.answerP {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #5a5a66;
+  margin: 0;
+}
+
+/* ---------- FAQ ---------- */
+.faq {
+  padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 56px);
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.faqH2 {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: clamp(26px, 3.2vw, 40px);
+  letter-spacing: -0.03em;
+  text-align: center;
+  margin: 0 0 36px;
+}
+
+.faqDetails {
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0;
+}
+
+.faqSummary {
+  cursor: pointer;
+  list-style: none;
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+
+.faqSummary span {
+  color: var(--orange);
+}
+
+.faqAnswer {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 14px 0 0;
+}
+
+/* ---------- final CTA ---------- */
+.finalCta {
+  padding: 0 clamp(20px, 5vw, 56px) clamp(56px, 7vw, 100px);
+  text-align: center;
+}
+
+.ctaBox {
+  max-width: 720px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, var(--orange), var(--orange2));
+  border-radius: 24px;
+  padding: clamp(36px, 5vw, 56px);
+  color: #fff;
+}
+
+.ctaTitle {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: clamp(28px, 3.6vw, 46px);
+  letter-spacing: -0.03em;
+  margin: 0 0 14px;
+}
+
+.ctaText {
+  font-size: 17px;
+  color: #ffe7db;
+  margin: 0 0 28px;
+}
+
+.ctaBtn {
+  background: var(--ink);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 16px 34px;
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  padding: 40px clamp(20px, 5vw, 56px);
+  border-top: 1px solid var(--line);
+}
+
+.footerText {
+  max-width: 1280px;
+  margin: 0 auto;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted4);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+  }
+  .headerRating {
+    display: none;
+  }
+}

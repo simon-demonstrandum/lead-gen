@@ -1,0 +1,800 @@
+/* Aldgate Advisory — R&D Tax Credits (Editorial)
+   Warm serif · long-form guide · sticky sidebar calculator.
+   Self-contained: copy this file alongside RdCredits.tsx. */
+
+.root {
+  --bg: #f4f0e6;
+  --ink: #211c16;
+  --navy: #1e3a5f;
+  --muted: #5c5446;
+  --muted2: #9a8e78;
+  --border: #e0d8c6;
+  --panel: #fbf9f3;
+  --dark: #211c16;
+  --blue: #6fa8dc;
+
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+.root ::selection {
+  background: var(--navy);
+  color: var(--bg);
+}
+
+@keyframes adRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- header ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px clamp(20px, 5vw, 72px);
+  max-width: 1240px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brandMark {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Newsreader", serif;
+  font-weight: 700;
+  color: var(--bg);
+  font-size: 18px;
+}
+
+.brandName {
+  font-family: "Newsreader", serif;
+  font-weight: 600;
+  font-size: 21px;
+  letter-spacing: -0.01em;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.navLink {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.navCta {
+  background: var(--navy);
+  color: var(--bg);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 18px;
+  border-radius: 8px;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  padding: clamp(44px, 6vw, 80px) clamp(20px, 5vw, 72px) clamp(24px, 3vw, 40px);
+  border-bottom: 1px solid var(--border);
+}
+
+.heroInner {
+  max-width: 980px;
+  animation: adRise 0.6s ease both;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 22px;
+}
+
+.h1 {
+  font-family: "Newsreader", serif;
+  font-weight: 600;
+  font-size: clamp(38px, 5.4vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin: 0 0 22px;
+  max-width: 16em;
+}
+
+.h1 em {
+  font-style: italic;
+  color: var(--navy);
+}
+
+.lede {
+  font-family: "Newsreader", serif;
+  font-size: clamp(19px, 1.6vw, 24px);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 30em;
+  margin: 0;
+}
+
+/* ---------- stats strip ---------- */
+.statsStrip {
+  border-bottom: 1px solid var(--border);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.statCell {
+  padding: 28px clamp(20px, 5vw, 72px);
+  border-right: 1px solid var(--border);
+}
+
+.statCell:last-child {
+  border-right: none;
+}
+
+.statNum {
+  font-family: "Newsreader", serif;
+  font-weight: 600;
+  font-size: clamp(28px, 3vw, 40px);
+  color: var(--navy);
+}
+
+.statLabel {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ---------- main: article + sidebar ---------- */
+.main {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: clamp(32px, 5vw, 72px);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(40px, 5vw, 72px) clamp(20px, 5vw, 72px);
+  align-items: start;
+}
+
+.article {
+  max-width: 680px;
+}
+
+.articleKicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted2);
+  margin: 0 0 14px;
+}
+
+.articleH2 {
+  font-family: "Newsreader", serif;
+  font-weight: 600;
+  font-size: clamp(28px, 3.4vw, 42px);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin: 0 0 22px;
+}
+
+.articleLead {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #3a352c;
+  margin: 0 0 20px;
+}
+
+.articleP {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin: 0 0 28px;
+}
+
+.articlePTight {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+.articleH3 {
+  font-family: "Newsreader", serif;
+  font-weight: 600;
+  font-size: 26px;
+  margin: 0 0 14px;
+}
+
+.articleList {
+  font-size: 17px;
+  line-height: 1.9;
+  color: #3a352c;
+  margin: 0 0 28px;
+  padding-left: 22px;
+}
+
+.blockquote {
+  border-left: 3px solid var(--navy);
+  padding: 6px 0 6px 24px;
+  margin: 0 0 28px;
+  font-family: "Newsreader", serif;
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.aeoBox {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  margin: 32px 0;
+}
+
+.aeoKicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted2);
+  margin-bottom: 10px;
+}
+
+.aeoText {
+  font-family: "Newsreader", serif;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* ---------- sticky sidebar calculator ---------- */
+.aside {
+  position: sticky;
+  top: 24px;
+  animation: adRise 0.7s 0.1s ease both;
+}
+
+.calc {
+  background: var(--dark);
+  color: var(--bg);
+  border-radius: 16px;
+  padding: 26px;
+}
+
+.calcTitle {
+  font-family: "Newsreader", serif;
+  font-weight: 600;
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+.calcSub {
+  font-size: 13.5px;
+  color: #b8ae9a;
+  margin: 0 0 22px;
+}
+
+.calcLabel {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #d6cdb9;
+  margin-bottom: 10px;
+}
+
+.profileGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.profileBtn {
+  padding: 11px;
+  border-radius: 8px;
+  border: 1.5px solid #4a4234;
+  background: #2c261d;
+  color: #d6cdb9;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.profileBtnActive {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #10243a;
+}
+
+.spendLabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  font-weight: 600;
+  color: #d6cdb9;
+  margin-bottom: 10px;
+}
+
+.spendValue {
+  font-family: "Newsreader", serif;
+  font-size: 18px;
+  color: #fff;
+}
+
+.range {
+  width: 100%;
+  accent-color: var(--blue);
+  margin-bottom: 24px;
+  cursor: pointer;
+}
+
+.estimateBox {
+  background: #2c261d;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.estimateKicker {
+  font-size: 12.5px;
+  color: #b8ae9a;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.estimateNum {
+  font-family: "Newsreader", serif;
+  font-weight: 600;
+  font-size: 42px;
+  color: #fff;
+  line-height: 1;
+}
+
+.estimateRate {
+  font-size: 12.5px;
+  color: #b8ae9a;
+  margin-top: 8px;
+}
+
+.calcForm {
+  border-top: 1px solid #3a332884;
+  padding-top: 18px;
+}
+
+.calcInput {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #4a4234;
+  border-radius: 8px;
+  background: #2c261d;
+  color: var(--bg);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.calcInput:last-of-type {
+  margin-bottom: 14px;
+}
+
+.calcBtn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: var(--blue);
+  color: #10243a;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.calcFine {
+  font-size: 11px;
+  color: #8e8472;
+  text-align: center;
+  line-height: 1.5;
+  margin: 12px 0 0;
+}
+
+/* ---------- trust logos ---------- */
+.trust {
+  padding: 0 clamp(20px, 5vw, 72px) clamp(40px, 5vw, 64px);
+}
+
+.kicker {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted2);
+  margin: 0 0 20px;
+}
+
+.logoRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.logo {
+  flex: 1;
+  min-width: 120px;
+  max-width: 170px;
+  height: 52px;
+  border-radius: 9px;
+  background: repeating-linear-gradient(
+    45deg,
+    #eae3d3,
+    #eae3d3 8px,
+    #f1ebdd 8px,
+    #f1ebdd 16px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  color: #a79c84;
+}
+
+/* ---------- how it works ---------- */
+.band {
+  padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 72px);
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.inner {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.h2 {
+  font-family: "Newsreader", serif;
+  font-weight: 600;
+  font-size: clamp(28px, 3.4vw, 44px);
+  letter-spacing: -0.01em;
+  text-align: center;
+  margin: 0 0 12px;
+}
+
+.sectionSub {
+  text-align: center;
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 34em;
+  margin: 0 auto 48px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.stepNum {
+  font-family: "Newsreader", serif;
+  font-weight: 600;
+  font-size: 40px;
+  color: var(--navy);
+  line-height: 1;
+}
+
+.stepTitle {
+  font-family: "Newsreader", serif;
+  font-weight: 600;
+  font-size: 20px;
+  margin: 10px 0 6px;
+}
+
+.stepText {
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ---------- case studies ---------- */
+.cases {
+  padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 72px);
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.cases .h2 {
+  margin: 0 0 44px;
+}
+
+.casesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.caseCard {
+  margin: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+}
+
+.caseAmount {
+  font-family: "Newsreader", serif;
+  font-weight: 600;
+  font-size: 36px;
+  color: var(--navy);
+}
+
+.caseMeta {
+  font-size: 13px;
+  color: var(--muted2);
+  margin: 2px 0 16px;
+}
+
+.caseQuote {
+  margin: 0 0 16px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: #3a352c;
+}
+
+.caseBy {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ---------- FAQ ---------- */
+.faq {
+  padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 72px);
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+}
+
+.faqInner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.faq .h2 {
+  margin: 0 0 40px;
+}
+
+.faqDetails {
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0;
+}
+
+.faqSummary {
+  cursor: pointer;
+  list-style: none;
+  font-family: "Newsreader", serif;
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--ink);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+
+.faqSummary span {
+  color: var(--navy);
+}
+
+.faqAnswer {
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 14px 0 0;
+}
+
+/* ---------- final CTA ---------- */
+.finalCta {
+  padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 72px);
+  text-align: center;
+}
+
+.ctaInner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.ctaTitle {
+  font-family: "Newsreader", serif;
+  font-weight: 600;
+  font-size: clamp(30px, 4vw, 52px);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0 0 16px;
+}
+
+.ctaText {
+  font-size: 18px;
+  color: var(--muted);
+  margin: 0 0 30px;
+}
+
+.ctaBtn {
+  display: inline-block;
+  background: var(--navy);
+  color: var(--bg);
+  text-decoration: none;
+  border-radius: 10px;
+  padding: 16px 34px;
+  font-weight: 600;
+  font-size: 17px;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  padding: 48px clamp(20px, 5vw, 72px);
+  border-top: 1px solid var(--border);
+}
+
+.footerInner {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.footerTop {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+.footerAbout {
+  max-width: 32em;
+}
+
+.footerBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.footerBrandMark {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Newsreader", serif;
+  font-weight: 700;
+  color: var(--bg);
+  font-size: 15px;
+}
+
+.footerBrandName {
+  font-family: "Newsreader", serif;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.footerText {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted2);
+  margin: 0;
+}
+
+.footerCols {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.footerCol {
+  display: grid;
+  gap: 8px;
+}
+
+.footerColHead {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.footerLink {
+  font-size: 13px;
+  color: var(--muted2);
+  text-decoration: none;
+}
+
+.copyright {
+  font-size: 12px;
+  color: #a79c84;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin: 0;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 980px) {
+  .main {
+    grid-template-columns: 1fr;
+  }
+  .aside {
+    position: static;
+  }
+  .article {
+    max-width: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .statCell:nth-child(2) {
+    border-right: none;
+  }
+  .steps,
+  .casesGrid {
+    grid-template-columns: 1fr;
+  }
+  .nav {
+    gap: 14px;
+  }
+  .navLink {
+    display: none;
+  }
+}

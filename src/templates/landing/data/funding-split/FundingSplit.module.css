@@ -1,0 +1,253 @@
+/* Granthold — Business Funding · SPLIT single-screen lander.
+   Full-screen by design: no header/navbar, .root fills the viewport and the
+   split hero grows to fill remaining space. Copy alongside FundingSplit.tsx. */
+
+.root {
+  --bg: #f6f8f6;
+  --ink: #101a12;
+  --green: #3a7a48;
+  --lime: #c6f24e;
+  --muted: #566057;
+  --muted2: #9aa89c;
+  --panel: #0c140e;
+  --panel-line: #1e2a20;
+  --panel-ink: #eaf3ec;
+  --panel-muted: #8aa890;
+  --panel-field: #121e15;
+  --panel-field-line: #2a3a2d;
+  --badge-bg: #e8f3dd;
+  --badge-border: #cde6b8;
+  --border: #e4e9e4;
+
+  font-family: "Manrope", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: hidden;
+  min-height: 100vh;
+  min-height: 100dvh; /* true full-screen on mobile (excludes browser chrome) */
+  display: flex;
+  flex-direction: column;
+}
+
+.root ::selection {
+  background: #1a2e1e;
+  color: #c6f24e;
+}
+
+@keyframes ghRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- split hero (fills the screen) ---------- */
+.split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(28px, 5vw, 56px);
+  align-items: center;
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 5vw, 56px);
+  max-width: 1180px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.copy {
+  animation: ghRise 0.6s ease both;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  padding: 6px 12px;
+  border-radius: 7px;
+  margin-bottom: 20px;
+}
+
+.h1 {
+  font-weight: 800;
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  margin: 0 0 18px;
+}
+
+.h1 span {
+  color: var(--green);
+}
+
+.lede {
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 28em;
+  margin: 0 0 26px;
+}
+
+.checks {
+  display: grid;
+  gap: 13px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16.5px;
+  font-weight: 600;
+}
+
+.check span {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--badge-bg);
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+/* ---------- scan card ---------- */
+.card {
+  background: var(--panel);
+  border-radius: 18px;
+  box-shadow: 0 36px 80px -34px rgba(16, 26, 18, 0.6);
+  overflow: hidden;
+  animation: ghRise 0.7s 0.1s ease both;
+}
+
+.cardBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--panel-line);
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  color: var(--panel-muted);
+}
+
+.cardBar span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+.cardBody {
+  padding: clamp(22px, 2.4vw, 30px);
+}
+
+.cardTitle {
+  font-weight: 800;
+  font-size: 20px;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.cardSub {
+  font-size: 13px;
+  color: var(--panel-muted);
+  margin: 0 0 18px;
+  font-family: "Space Mono", monospace;
+}
+
+.select,
+.input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--panel-field-line);
+  border-radius: 10px;
+  background: var(--panel-field);
+  color: var(--panel-ink);
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  margin-bottom: 11px;
+}
+
+.inputLast {
+  margin-bottom: 18px;
+}
+
+.submit {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 11px;
+  background: var(--lime);
+  color: var(--panel);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.done {
+  text-align: center;
+  padding: 14px 0;
+}
+
+.doneIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #1b2e1d;
+  color: var(--lime);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  font-size: 24px;
+}
+
+.doneTitle {
+  font-weight: 800;
+  font-size: 20px;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.doneText {
+  font-size: 13.5px;
+  color: var(--panel-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  padding: 24px clamp(20px, 5vw, 56px);
+  border-top: 1px solid var(--border);
+}
+
+.footerText {
+  max-width: 1180px;
+  margin: 0 auto;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted2);
+}
+
+@media (max-width: 880px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

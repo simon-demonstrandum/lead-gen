@@ -1,0 +1,269 @@
+/* WarmGrant — Energy Grants · SPLIT single-screen lander.
+   Full-screen by design: no header/navbar, .root fills the viewport and the
+   split hero grows to fill remaining space. Copy alongside GrantSplit.tsx. */
+
+.root {
+  --bg: #fff7ee;
+  --ink: #2a1a12;
+  --orange: #f26b3a;
+  --orange-deep: #c2491f;
+  --muted: #7a6354;
+  --muted2: #a8957f;
+  --border: #f1e2d2;
+  --peach: #fce3d5;
+  --field: #fffbf6;
+
+  font-family: "Hanken Grotesk", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: hidden;
+  min-height: 100vh;
+  min-height: 100dvh; /* true full-screen on mobile (excludes browser chrome) */
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.root ::selection {
+  background: var(--orange);
+  color: #fff;
+}
+
+@keyframes wgPop {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- decor ---------- */
+.decor {
+  position: absolute;
+  top: -140px;
+  right: -100px;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(242, 107, 58, 0.18),
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+/* ---------- split hero (fills the screen) ---------- */
+.split {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: clamp(28px, 5vw, 56px);
+  align-items: center;
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 5vw, 56px);
+  max-width: 1140px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.copy {
+  animation: wgPop 0.5s ease both;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--peach);
+  color: var(--orange-deep);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+
+.h1 {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin: 0 0 16px;
+}
+
+.h1Accent {
+  color: var(--orange);
+}
+
+.lede {
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 27em;
+  margin: 0 0 26px;
+}
+
+.checks {
+  display: grid;
+  gap: 13px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16.5px;
+  font-weight: 600;
+}
+
+.check span {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--peach);
+  color: var(--orange-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+/* ---------- form card ---------- */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 30px 70px -34px rgba(91, 42, 78, 0.3);
+  padding: clamp(22px, 2.4vw, 32px);
+  animation: wgPop 0.6s 0.1s ease both;
+}
+
+.cardTitle {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.ownLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: #9a8674;
+  margin-bottom: 8px;
+}
+
+.ownGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ownBtn {
+  padding: 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  background: var(--field);
+  margin-bottom: 11px;
+}
+
+.inputLast {
+  margin-bottom: 18px;
+}
+
+.submit {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: var(--orange);
+  color: #fff;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.secure {
+  font-size: 12px;
+  color: var(--muted2);
+  text-align: center;
+  margin: 13px 0 0;
+}
+
+.done {
+  text-align: center;
+  padding: 16px 0;
+}
+
+.doneIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: var(--peach);
+  color: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  font-size: 28px;
+}
+
+.doneTitle {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 23px;
+  margin-bottom: 6px;
+}
+
+.doneText {
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  position: relative;
+  z-index: 2;
+  padding: 24px clamp(20px, 5vw, 56px);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.footerText {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted2);
+  max-width: 60em;
+  margin: 0 auto;
+}
+
+@media (max-width: 880px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

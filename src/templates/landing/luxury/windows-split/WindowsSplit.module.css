@@ -1,0 +1,219 @@
+/* Ardene — Windows & Doors · SPLIT single-screen lander.
+   Full-screen by design: no header/navbar, .root fills the viewport and the
+   split hero grows to fill remaining space. Copy alongside WindowsSplit.tsx. */
+
+.root {
+  --bg: #14110d;
+  --ink: #ece6da;
+  --brass: #c89b4a;
+  --muted: #c8c0b2;
+  --muted2: #9a9183;
+  --muted3: #7a7264;
+  --border: #4a4234;
+  --card: rgba(28, 24, 19, 0.86);
+  --cardBorder: #3a3328;
+
+  font-family: "Public Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: hidden;
+  min-height: 100vh;
+  min-height: 100dvh; /* true full-screen on mobile (excludes browser chrome) */
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.root ::selection {
+  background: var(--brass);
+  color: #14110d;
+}
+
+@keyframes arFade {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bgPattern {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    #1a150e,
+    #1a150e 26px,
+    #1c1710 26px,
+    #1c1710 52px
+  );
+  opacity: 0.6;
+}
+
+/* ---------- split hero (fills the screen) ---------- */
+.split {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 5vw, 56px);
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.copy {
+  animation: arFade 0.6s ease both;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--brass);
+  margin-bottom: 18px;
+}
+
+.h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  margin: 0 0 18px;
+}
+
+.lede {
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 27em;
+  margin: 0 0 28px;
+}
+
+.checks {
+  display: grid;
+  gap: 14px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16.5px;
+  color: var(--ink);
+}
+
+.check span {
+  color: var(--brass);
+  font-weight: 700;
+}
+
+/* ---------- form card ---------- */
+.card {
+  background: var(--card);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--cardBorder);
+  border-radius: 4px;
+  padding: clamp(24px, 2.6vw, 32px);
+  animation: arFade 0.7s 0.1s ease both;
+}
+
+.cardTitle {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: 25px;
+  margin-bottom: 4px;
+}
+
+.cardSub {
+  font-size: 13.5px;
+  color: var(--muted2);
+  margin: 0 0 20px;
+}
+
+.input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  margin-bottom: 11px;
+}
+
+.input:last-of-type {
+  margin-bottom: 18px;
+}
+
+.submit {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 2px;
+  background: var(--brass);
+  color: #14110d;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.rating {
+  font-size: 11px;
+  color: var(--muted3);
+  text-align: center;
+  margin: 13px 0 0;
+}
+
+.done {
+  text-align: center;
+  padding: 18px 0;
+}
+
+.doneTitle {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: 27px;
+  color: var(--brass);
+  margin-bottom: 8px;
+}
+
+.doneText {
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  position: relative;
+  z-index: 2;
+  padding: 24px clamp(20px, 5vw, 56px);
+  border-top: 1px solid #2e2820;
+}
+
+.footerText {
+  max-width: 1200px;
+  margin: 0 auto;
+  font-size: 12px;
+  color: var(--muted3);
+  line-height: 1.7;
+}
+
+@media (max-width: 880px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

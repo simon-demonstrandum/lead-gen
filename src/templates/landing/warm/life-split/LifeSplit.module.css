@@ -1,0 +1,283 @@
+/* Rosegrove — Over-50s Life Cover · SPLIT single-screen lander.
+   Full-screen by design: no header/navbar, .root fills the viewport and the
+   split hero grows to fill remaining space. Copy alongside LifeSplit.tsx. */
+
+.root {
+  --bg: #fbf4ee;
+  --ink: #3a2a22;
+  --rose: #b0654f;
+  --tint: #f3e2d6;
+  --muted: #7a675c;
+  --muted2: #9a8578;
+  --muted3: #a8978b;
+  --border: #ebd9cc;
+
+  font-family: "Mulish", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: hidden;
+  min-height: 100vh;
+  min-height: 100dvh; /* true full-screen on mobile (excludes browser chrome) */
+  display: flex;
+  flex-direction: column;
+}
+
+.root ::selection {
+  background: var(--rose);
+  color: #fff;
+}
+
+@keyframes roRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- split hero (fills the screen) ---------- */
+.split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 5vw, 56px);
+  align-items: center;
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 5vw, 56px);
+  max-width: 1140px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.copy {
+  animation: roRise 0.6s ease both;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--tint);
+  color: var(--rose);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+
+.h1 {
+  font-family: "Lora", serif;
+  font-weight: 600;
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  margin: 0 0 16px;
+}
+
+.lede {
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 27em;
+  margin: 0 0 26px;
+}
+
+.checks {
+  display: grid;
+  gap: 13px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16.5px;
+  font-weight: 600;
+}
+
+.check span {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--tint);
+  color: var(--rose);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+/* ---------- quote card ---------- */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 28px 60px -30px rgba(176, 101, 79, 0.4);
+  padding: clamp(22px, 2.4vw, 32px);
+  animation: roRise 0.7s 0.1s ease both;
+}
+
+.cardTitle {
+  font-family: "Lora", serif;
+  font-weight: 600;
+  font-size: 23px;
+  margin-bottom: 2px;
+}
+
+.cardSub {
+  font-size: 13.5px;
+  color: var(--muted2);
+  margin: 0 0 18px;
+}
+
+.rangeLabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.rangeValue {
+  font-family: "Lora", serif;
+  font-size: 19px;
+  color: var(--ink);
+}
+
+.range {
+  width: 100%;
+  accent-color: var(--rose);
+  cursor: pointer;
+  margin-bottom: 14px;
+}
+
+.quoteBox {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.quoteBoxLabel {
+  font-size: 12.5px;
+  color: var(--muted2);
+}
+
+.quoteBoxNum {
+  font-family: "Lora", serif;
+  font-weight: 600;
+  font-size: 34px;
+  color: var(--rose);
+  line-height: 1.1;
+}
+
+.quoteBoxUnit {
+  font-size: 15px;
+  color: var(--muted2);
+}
+
+.nameRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 11px;
+}
+
+.input {
+  width: 100%;
+  padding: 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--rose);
+}
+
+.inputEmail {
+  margin-bottom: 18px;
+}
+
+.submit {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: var(--rose);
+  color: #fff;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.secure {
+  font-size: 12px;
+  color: var(--muted3);
+  text-align: center;
+  margin: 13px 0 0;
+}
+
+.done {
+  text-align: center;
+  padding: 16px 0;
+}
+
+.doneIcon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--rose);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  font-size: 26px;
+}
+
+.doneTitle {
+  font-family: "Lora", serif;
+  font-weight: 600;
+  font-size: 23px;
+  margin-bottom: 6px;
+}
+
+.doneText {
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  padding: 24px clamp(20px, 5vw, 56px);
+  border-top: 1px solid var(--border);
+}
+
+.footerText {
+  max-width: 1140px;
+  margin: 0 auto;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted3);
+}
+
+@media (max-width: 880px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

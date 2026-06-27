@@ -1,0 +1,185 @@
+/* Holt & Vance — Personal Injury · SPLIT single-screen lander.
+   Full-screen by design: no header/navbar, .root fills the viewport and the
+   split hero grows to fill remaining space. Copy alongside InjurySplit.tsx. */
+
+.root {
+  --bg: #fbfaf3;
+  --ink: #111111;
+  --accent: #f5ff4d;
+  --muted: #555555;
+
+  font-family: "DM Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: hidden;
+  min-height: 100vh;
+  min-height: 100dvh; /* true full-screen on mobile (excludes browser chrome) */
+  display: flex;
+  flex-direction: column;
+}
+
+.root ::selection {
+  background: #111;
+  color: #f5ff4d;
+}
+
+/* ---------- split hero (fills the screen) ---------- */
+.split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(28px, 5vw, 56px);
+  align-items: center;
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 5vw, 56px);
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--accent);
+  border: 2px solid #111;
+  padding: 6px 14px;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 22px;
+}
+
+.h1 {
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  font-size: clamp(44px, 7vw, 104px);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0 0 20px;
+}
+
+.lede {
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.4;
+  max-width: 24em;
+  margin: 0 0 24px;
+  font-weight: 500;
+}
+
+.checks {
+  display: grid;
+  gap: 11px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 16.5px;
+  font-weight: 600;
+}
+
+.check span {
+  font-size: 18px;
+}
+
+/* ---------- call + callback card ---------- */
+.card {
+  border: 3px solid #111;
+  background: #fff;
+}
+
+.cardCall {
+  padding: 20px;
+  border-bottom: 3px solid #111;
+}
+
+.cardLabel {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.cardPhone {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(30px, 3.6vw, 44px);
+  color: #111;
+  text-decoration: none;
+  display: block;
+  line-height: 1;
+  margin-top: 6px;
+}
+
+.cardBody {
+  padding: 20px;
+}
+
+.input {
+  width: 100%;
+  padding: 14px 12px;
+  border: 2px solid #111;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.inputLast {
+  width: 100%;
+  padding: 14px 12px;
+  border: 2px solid #111;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  margin-bottom: 14px;
+}
+
+.submit {
+  width: 100%;
+  background: var(--accent);
+  border: 2px solid #111;
+  font-family: "Anton", sans-serif;
+  text-transform: uppercase;
+  font-size: 18px;
+  padding: 14px;
+  cursor: pointer;
+}
+
+.reviews {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  margin: 12px 0 0;
+}
+
+.done {
+  background: #111;
+  color: var(--accent);
+  padding: 16px;
+  font-weight: 700;
+  font-size: 15px;
+  text-align: center;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  padding: 24px clamp(20px, 5vw, 56px);
+  border-top: 3px solid #111;
+}
+
+.footerText {
+  max-width: 1200px;
+  margin: 0 auto;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+@media (max-width: 880px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

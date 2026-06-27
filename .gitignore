@@ -1,0 +1,27 @@
+# deps
+/node_modules
+
+# next
+/.next/
+/out/
+
+# build
+/build
+
+# env
+.env
+.env.local
+.env.*.local
+
+# prisma
+prisma/migrations/
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# OS
+.DS_Store

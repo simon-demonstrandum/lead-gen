@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-[#0b0b14] antialiased;
+}
+
+/* Custom focus style */
+*:focus-visible {
+  @apply outline-none ring-2 ring-[#0D9488] ring-offset-2;
+}

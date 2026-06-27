@@ -1,0 +1,387 @@
+/* Sunhaven — Solar Panel Grants 2026 (campaign mini-lander)
+   Message-matched · funding-check hook · short single-screen flow.
+   Self-contained: copy this file alongside SolarGrants.tsx. */
+
+.root {
+  --bg: #f7f6f1;
+  --ink: #15201a;
+  --green: #1c5c3b;
+  --gold: #e8a23d;
+  --muted: #5c6b62;
+  --muted2: #8a968d;
+  --border: #e3e2da;
+  --mint: #eaf1ec;
+
+  font-family: "Hanken Grotesk", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+.root ::selection {
+  background: var(--gold);
+  color: #123f29;
+}
+
+@keyframes shRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- header ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px clamp(20px, 5vw, 56px);
+  max-width: 1180px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandMark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brandMark span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.brandName {
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.phone {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+  padding: clamp(32px, 5vw, 64px) clamp(20px, 5vw, 56px);
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.heroCopy {
+  animation: shRise 0.6s ease both;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--mint);
+  color: var(--green);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+
+.h1 {
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 800;
+  font-size: clamp(34px, 4.8vw, 58px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin: 0 0 16px;
+}
+
+.lede {
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 30em;
+  margin: 0 0 22px;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14.5px;
+}
+
+.checkTick {
+  color: var(--green);
+}
+
+/* ---------- funding card ---------- */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 28px 60px -30px rgba(18, 63, 41, 0.28);
+  padding: clamp(22px, 2.4vw, 30px);
+  animation: shRise 0.7s 0.1s ease both;
+}
+
+.cardTitle {
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.cardSub {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+
+.input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.inputLast {
+  margin-bottom: 16px;
+}
+
+.btnPrimary {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: var(--green);
+  color: #fff;
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.secure {
+  font-size: 11.5px;
+  color: var(--muted2);
+  text-align: center;
+  margin: 11px 0 0;
+}
+
+.done {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.doneIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--mint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  font-size: 26px;
+}
+
+.doneTitle {
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.doneText {
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ---------- accreditation logos ---------- */
+.logos {
+  padding: 4px clamp(20px, 5vw, 56px) 36px;
+}
+
+.logoRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.logo {
+  flex: 1;
+  min-width: 110px;
+  max-width: 160px;
+  height: 46px;
+  border-radius: 9px;
+  background: repeating-linear-gradient(
+    45deg,
+    #efeee7,
+    #efeee7 8px,
+    #f5f4ef 8px,
+    #f5f4ef 16px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  color: #a7a99e;
+}
+
+/* ---------- AEO answer block (dark) ---------- */
+.answer {
+  padding: clamp(40px, 5vw, 72px) clamp(20px, 5vw, 56px);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.answerInner {
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.answerKicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 14px;
+}
+
+.answerH2 {
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 800;
+  font-size: clamp(24px, 3vw, 38px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0 0 18px;
+}
+
+.answerLead {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #d4dad3;
+  margin: 0 0 16px;
+}
+
+.answerLead strong {
+  color: #fff;
+}
+
+.answerP {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #aeb7ac;
+  margin: 0;
+}
+
+/* ---------- FAQ ---------- */
+.faqSection {
+  padding: clamp(40px, 5vw, 72px) clamp(20px, 5vw, 56px);
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.faqH2 {
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 800;
+  font-size: clamp(24px, 3vw, 36px);
+  letter-spacing: -0.02em;
+  text-align: center;
+  margin: 0 0 30px;
+}
+
+.faqDetails {
+  border-bottom: 1px solid var(--border);
+  padding: 18px 0;
+}
+
+.faqSummary {
+  cursor: pointer;
+  list-style: none;
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+
+.faqSummary span {
+  color: var(--green);
+}
+
+.faqAnswer {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  padding: 32px clamp(20px, 5vw, 56px);
+  border-top: 1px solid var(--border);
+}
+
+.footerText {
+  max-width: 1180px;
+  margin: 0 auto;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #a7a99e;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}

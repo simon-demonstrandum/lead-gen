@@ -1,0 +1,203 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── BetterAuth required tables ───────────────────────────────────────────────
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean
+  image         String?
+  createdAt     DateTime
+  updatedAt     DateTime
+  sessions      Session[]
+  accounts      Account[]
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime
+  updatedAt DateTime
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime
+  updatedAt             DateTime
+}
+
+model Verification {
+  id         String    @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime?
+  updatedAt  DateTime?
+}
+
+// ─── Application tables ───────────────────────────────────────────────────────
+
+// Tracks the browser/device session across the funnel.
+// lpVariants is an array so we can record every landing page visited
+// before the form was started (they could visit multiple).
+model VariantSession {
+  id                  String      @id @default(cuid())
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+
+  // Opaque ID generated client-side and stored in localStorage
+  browserId           String      @unique
+
+  // Form variant assigned or manually set for this browser
+  formVariant         String?
+
+  // All LP variants visited, in order, with timestamps
+  lpVariants          String[]
+  lpVariantTimestamps DateTime[]
+
+  submissions         Submission[]
+}
+
+model Submission {
+  id              String    @id @default(cuid())
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  currentStep     Int       @default(1)
+  completedAt     DateTime?
+  status          String    @default("in_progress") // in_progress | submitted | qualified | exported
+
+  // Identifies which fork/campaign created this submission — scopes all admin queries
+  campaign        String    @default("default")
+
+  // Which form variant was rendered — locked to first submission attempt
+  formVariant     String?
+
+  // Landing page entry tracking
+  firstLpVariant  String?
+  lpVariants      String[]
+
+  // Personal details
+  email           String?
+  emailVerified   Boolean   @default(false)
+  mobile          String?
+  title           String?   // Mr | Mrs | Ms | Miss | Dr | Prof | Mx
+  firstName       String?
+  lastName        String?
+  dateOfBirth     DateTime?
+
+  // Address
+  postcode        String?
+  addressLine1    String?
+  addressLine2    String?
+  town            String?
+  county          String?
+  country         String?   @default("United Kingdom")
+
+  // Consent (GDPR — lead data will be shared with interested third parties)
+  consentGiven    Boolean   @default(false)
+  consentGivenAt  DateTime?
+
+  // Flexible JSON for variant-specific extra fields
+  additionalData  Json?
+
+  // UTM tracking (captured from URL on arrival)
+  utmSource       String?
+  utmMedium       String?
+  utmCampaign     String?
+  utmContent      String?
+  utmTerm         String?
+
+  // HTTP referrer (parsed at server)
+  referrer        String?
+
+  // Metadata
+  ipAddress       String?
+  userAgent       String?
+
+  // Short link code for /r/[code] → /status/[id]
+  shortlinkId     String?   @unique
+
+  // Email OTP state (also used for duplicate-resume flow)
+  otpCodeHash     String?
+  otpExpiresAt    DateTime?
+  otpVerifiedAt   DateTime?
+
+  // Admin
+  notes           String?
+  exportedAt      DateTime?
+
+  // Variant session link
+  variantSessionId  String?
+  variantSession    VariantSession? @relation(fields: [variantSessionId], references: [id])
+
+  @@index([campaign])
+  @@index([email])
+  @@index([mobile])
+  @@index([campaign, status])
+}
+
+// GDPR right-to-erasure requests. Admin processes these manually;
+// PII is anonymised in-place on Submission rows, not hard-deleted,
+// to preserve the audit shell and ConsentLog integrity.
+model ErasureRequest {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  campaign  String
+  email     String
+  reason    String?
+
+  // pending | completed | not_found
+  status    String @default("pending")
+
+  processedAt           DateTime?
+  submissionsAnonymised Int      @default(0)
+  // Admin must manually notify any lead buyers — tick here when done.
+  thirdPartiesNotified  Boolean  @default(false)
+  adminNotes            String?
+
+  @@index([campaign])
+  @@index([email])
+  @@index([status])
+}
+
+// Immutable audit trail of every cookie consent decision.
+model ConsentLog {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+
+  // sha256(userAgent)[:16]-ISO8601-n{0|1}a{0|1}m{0|1}
+  consentId   String   @unique
+
+  timestamp   String
+  necessary   Boolean
+  analytics   Boolean
+  marketing   Boolean
+
+  ipAddress   String?
+  userAgent   String?
+}

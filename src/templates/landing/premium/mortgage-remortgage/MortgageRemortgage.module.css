@@ -1,0 +1,404 @@
+/* Keystone — Remortgage (campaign mini-lander)
+   Message-matched campaign page · calculator card · AEO answer + FAQ.
+   Self-contained: copy this file alongside MortgageRemortgage.tsx. */
+
+.root {
+  --bg: #f4f1ea;
+  --ink: #1a1d26;
+  --blue: #26408b;
+  --muted: #5a6072;
+  --muted2: #8a8f9e;
+  --muted3: #9499a6;
+  --border: #e6e1d6;
+  --lilac: #e7e1f0;
+
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+.root ::selection {
+  background: var(--blue);
+  color: #fff;
+}
+
+@keyframes ksRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- announcement bar ---------- */
+.announce {
+  background: var(--blue);
+  color: #fff;
+  text-align: center;
+  padding: 9px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+/* ---------- header ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px clamp(20px, 5vw, 56px);
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandMark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: "Instrument Serif", serif;
+  font-size: 20px;
+}
+
+.brandName {
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+
+.rating {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* ---------- hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 5vw, 56px);
+  align-items: center;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(32px, 5vw, 64px) clamp(20px, 5vw, 56px);
+}
+
+.heroCopy {
+  animation: ksRise 0.6s ease both;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--lilac);
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+
+.h1 {
+  font-size: clamp(34px, 4.8vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  margin: 0 0 16px;
+}
+
+.h1Em {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--blue);
+  letter-spacing: 0;
+}
+
+.lede {
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 30em;
+  margin: 0 0 22px;
+}
+
+.ticks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ---------- calculator card ---------- */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 30px 70px -32px rgba(38, 64, 139, 0.35);
+  padding: clamp(22px, 2.4vw, 30px);
+  animation: ksRise 0.7s 0.1s ease both;
+}
+
+.cardTitle {
+  font-weight: 800;
+  font-size: 20px;
+  margin-bottom: 2px;
+}
+
+.cardSub {
+  font-size: 13px;
+  color: var(--muted2);
+  margin: 0 0 18px;
+}
+
+.sliderLabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.sliderValue {
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.range {
+  width: 100%;
+  accent-color: var(--blue);
+  cursor: pointer;
+  margin-bottom: 18px;
+}
+
+.statGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.statBox {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+}
+
+.statBoxLabel {
+  font-size: 12px;
+  color: var(--muted2);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.statBoxNum {
+  font-weight: 800;
+  font-size: 26px;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.statBoxNumBlue {
+  color: var(--blue);
+}
+
+.input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.input:focus {
+  border-color: var(--blue);
+}
+
+.inputLast {
+  margin-bottom: 16px;
+}
+
+.btnPrimary {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: var(--blue);
+  color: #fff;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.btnPrimary:hover {
+  filter: brightness(1.08);
+}
+
+/* ---------- done state ---------- */
+.done {
+  text-align: center;
+  padding: 12px 0;
+}
+
+.doneIcon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--lilac);
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  font-size: 26px;
+}
+
+.doneTitle {
+  font-weight: 800;
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.doneText {
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ---------- AEO answer block ---------- */
+.answer {
+  padding: clamp(40px, 5vw, 72px) clamp(20px, 5vw, 56px);
+  background: #fff;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.answerInner {
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.answerKicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin: 0 0 14px;
+}
+
+.answerH2 {
+  font-size: clamp(24px, 3vw, 40px);
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0 0 18px;
+}
+
+.answerLead {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #2a2e3a;
+  margin: 0 0 16px;
+}
+
+.answerP {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---------- FAQ ---------- */
+.faqSection {
+  padding: clamp(40px, 5vw, 72px) clamp(20px, 5vw, 56px);
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.faqH2 {
+  font-size: clamp(24px, 3vw, 40px);
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  text-align: center;
+  margin: 0 0 30px;
+}
+
+.faqDetails {
+  border-bottom: 1px solid var(--border);
+  padding: 18px 0;
+}
+
+.faqSummary {
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  font-size: 17px;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+
+.faqPlus {
+  color: var(--blue);
+}
+
+.faqAnswer {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  padding: 32px clamp(20px, 5vw, 56px);
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+
+.footerText {
+  max-width: 1180px;
+  margin: 0 auto;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted3);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}

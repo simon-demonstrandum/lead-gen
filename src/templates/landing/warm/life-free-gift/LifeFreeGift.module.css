@@ -1,0 +1,391 @@
+/* Rosegrove — Over-50s Life Insurance + Free £100 Gift (Campaign lander)
+   Warm / reassuring · message-matched social campaign.
+   Self-contained: copy this file alongside LifeFreeGift.tsx. */
+
+.root {
+  --bg: #fbf4ee;
+  --ink: #3a2a22;
+  --rose: #b0654f;
+  --muted: #7a675c;
+  --muted2: #9a8578;
+  --muted3: #a8978b;
+  --border: #ebd9cc;
+  --cream2: #f3e2d6;
+
+  font-family: "Mulish", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+.root ::selection {
+  background: var(--rose);
+  color: #fff;
+}
+
+@keyframes roRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- header ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px clamp(20px, 5vw, 56px);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandMark {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--rose);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: "Lora", serif;
+  font-weight: 600;
+}
+
+.brandName {
+  font-family: "Lora", serif;
+  font-weight: 600;
+  font-size: 20px;
+}
+
+.headerPhone {
+  color: var(--rose);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 5vw, 56px);
+  align-items: center;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(32px, 5vw, 64px) clamp(20px, 5vw, 56px);
+}
+
+.heroCopy {
+  animation: roRise 0.6s ease both;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--rose);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+
+.h1 {
+  font-family: "Lora", serif;
+  font-weight: 600;
+  font-size: clamp(34px, 4.8vw, 58px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin: 0 0 16px;
+}
+
+.lede {
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 28em;
+  margin: 0 0 22px;
+}
+
+.ticks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ---------- quote card ---------- */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 28px 60px -30px rgba(176, 101, 79, 0.4);
+  padding: clamp(22px, 2.4vw, 30px);
+  animation: roRise 0.7s 0.1s ease both;
+}
+
+.cardTitle {
+  font-family: "Lora", serif;
+  font-weight: 600;
+  font-size: 22px;
+  margin-bottom: 2px;
+}
+
+.cardSub {
+  font-size: 13.5px;
+  color: var(--muted2);
+  margin: 0 0 16px;
+}
+
+.coverLabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.coverValue {
+  font-family: "Lora", serif;
+  font-size: 19px;
+  color: var(--ink);
+}
+
+.range {
+  width: 100%;
+  accent-color: var(--rose);
+  cursor: pointer;
+  margin-bottom: 14px;
+}
+
+.priceBox {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.priceFrom {
+  font-size: 12.5px;
+  color: var(--muted2);
+}
+
+.priceNum {
+  font-family: "Lora", serif;
+  font-weight: 600;
+  font-size: 34px;
+  color: var(--rose);
+  line-height: 1.1;
+}
+
+.priceUnit {
+  font-size: 15px;
+  color: var(--muted2);
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+}
+
+.inputEmail {
+  margin-bottom: 16px;
+}
+
+.btnPrimary {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: var(--rose);
+  color: #fff;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* ---------- done state ---------- */
+.done {
+  text-align: center;
+  padding: 12px 0;
+}
+
+.doneIcon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--cream2);
+  color: var(--rose);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  font-size: 26px;
+}
+
+.doneTitle {
+  font-family: "Lora", serif;
+  font-weight: 600;
+  font-size: 23px;
+  margin-bottom: 6px;
+}
+
+.doneText {
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ---------- plain terms (dark) ---------- */
+.plain {
+  padding: clamp(40px, 5vw, 72px) clamp(20px, 5vw, 56px);
+  background: var(--ink);
+  color: #f6ece3;
+}
+
+.plainInner {
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.plainKicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e0a98e;
+  margin: 0 0 14px;
+}
+
+.plainH2 {
+  font-family: "Lora", serif;
+  font-weight: 600;
+  font-size: clamp(24px, 3vw, 40px);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin: 0 0 18px;
+}
+
+.plainLead {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #f0ddd0;
+  margin: 0 0 16px;
+}
+
+.plainLead strong {
+  color: #fff;
+}
+
+.plainP {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #d9c2b5;
+  margin: 0;
+}
+
+/* ---------- FAQ ---------- */
+.faq {
+  padding: clamp(40px, 5vw, 72px) clamp(20px, 5vw, 56px);
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.faqH2 {
+  font-family: "Lora", serif;
+  font-weight: 600;
+  font-size: clamp(24px, 3vw, 40px);
+  letter-spacing: -0.01em;
+  text-align: center;
+  margin: 0 0 30px;
+}
+
+.faqDetails {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 10px;
+}
+
+.faqSummary {
+  cursor: pointer;
+  list-style: none;
+  font-family: "Mulish", sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+
+.faqSummary span {
+  color: var(--rose);
+}
+
+.faqAnswer {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  padding: 32px clamp(20px, 5vw, 56px);
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+
+.footerText {
+  max-width: 1120px;
+  margin: 0 auto;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted3);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}

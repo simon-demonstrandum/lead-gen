@@ -1,0 +1,366 @@
+/* Hearth — No-Excess Boiler Cover (campaign mini-lander)
+   Warm / trustworthy · message-matched · short single-screen form.
+   Self-contained: copy this file alongside CoverNoExcess.tsx. */
+
+.root {
+  --bg: #f1f6f3;
+  --ink: #10241c;
+  --green: #0e7c5a;
+  --muted: #5a6e64;
+  --muted2: #8a9a91;
+  --border: #dce7e1;
+  --mint: #dcefe7;
+
+  font-family: "Figtree", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+.root ::selection {
+  background: var(--green);
+  color: #fff;
+}
+
+@keyframes heRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- header ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px clamp(20px, 5vw, 56px);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandMark {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.brandName {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: 20px;
+}
+
+.rating {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  gap: clamp(24px, 5vw, 56px);
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(32px, 5vw, 64px) clamp(20px, 5vw, 56px);
+}
+
+.heroCopy {
+  animation: heRise 0.5s ease both;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--mint);
+  color: var(--green);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.h1 {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+}
+
+.h1 span {
+  color: var(--green);
+}
+
+.lede {
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 28em;
+  margin: 0 0 22px;
+}
+
+.ticks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.tickIcon {
+  color: var(--green);
+}
+
+/* ---------- card / form ---------- */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 28px 60px -32px rgba(14, 124, 90, 0.3);
+  overflow: hidden;
+  animation: heRise 0.6s 0.1s ease both;
+}
+
+.cardHead {
+  background: var(--ink);
+  color: #eaf3ef;
+  padding: 16px 22px;
+}
+
+.cardHeadTitle {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: 20px;
+}
+
+.cardHeadSub {
+  font-size: 13px;
+  color: #9db5ab;
+  margin-top: 2px;
+}
+
+.cardBody {
+  padding: 22px;
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.input {
+  width: 100%;
+  padding: 13px;
+  border: 1.5px solid #e2e2e8;
+  border-radius: 11px;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--green);
+}
+
+.inputFull {
+  margin-bottom: 16px;
+}
+
+.btnPrimary {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: var(--green);
+  color: #fff;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btnPrimary:hover {
+  background: #0c6c4f;
+}
+
+.secure {
+  font-size: 11.5px;
+  color: var(--muted2);
+  text-align: center;
+  margin: 11px 0 0;
+}
+
+.done {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.doneIcon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #e6f4ee;
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  font-size: 26px;
+}
+
+.doneTitle {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.doneText {
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ---------- AEO answer band ---------- */
+.band {
+  padding: clamp(40px, 5vw, 72px) clamp(20px, 5vw, 56px);
+  background: #fff;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.bandInner {
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin: 0 0 14px;
+}
+
+.answerH2 {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: clamp(24px, 3vw, 40px);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin: 0 0 18px;
+}
+
+.answerLead {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #28392f;
+  margin: 0 0 16px;
+}
+
+.answerP {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---------- FAQ ---------- */
+.faqSection {
+  padding: clamp(40px, 5vw, 72px) clamp(20px, 5vw, 56px);
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.faqH2 {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: clamp(24px, 3vw, 40px);
+  letter-spacing: -0.01em;
+  text-align: center;
+  margin: 0 0 30px;
+}
+
+.faqDetails {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 10px;
+}
+
+.faqSummary {
+  cursor: pointer;
+  list-style: none;
+  font-family: "Figtree", sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+
+.faqSummary span {
+  color: var(--green);
+}
+
+.faqAnswer {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  padding: 32px clamp(20px, 5vw, 56px);
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+
+.footerText {
+  max-width: 1100px;
+  margin: 0 auto;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted2);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}
